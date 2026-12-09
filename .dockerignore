@@ -1,0 +1,17 @@
+.git
+.github
+.gitignore
+.gitlab-ci.yml
+docs/
+tests/
+pytest.ini
+requirements-dev.txt
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+.venv/
+.idea/
+.vscode/
+.env
+.env.*
+*.md
