@@ -1,0 +1,23 @@
+classDiagram
+    class Doctor {
+        +id: int
+        +name: str
+    }
+    class Shift {
+        +doctor: Doctor
+        +day: date
+        +is_night: bool
+    }
+    class Schedule {
+        -_shifts: list~Shift~
+        +assign(doctor: Doctor, day: date, is_night: bool) Shift
+        +doctor_week(doctor: Doctor, week_start: date) tuple~Shift~
+        +on_date(day: date) tuple~Shift~
+    }
+    class ShiftRuleError {
+        <<exception>>
+    }
+    Schedule "1" o-- "0..*" Shift : зберігає
+    Shift "0..*" --> "1" Doctor : призначена лікарю
+    Schedule ..> Doctor : параметр операцій
+    Schedule ..> ShiftRuleError : породжує
